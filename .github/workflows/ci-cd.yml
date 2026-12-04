@@ -2,19 +2,18 @@ name: CI/CD Pipeline
 
 on:
   workflow_dispatch: # Allows manual runs only
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
+  # pull_request:
+  #   branches: [main]
+  # push:
+  #   branches: [main]
 
 permissions:
   id-token: write
   contents: read
 
 env:
-  AWS_REGION: ap-south-1
-  TF_STATE_BUCKET: your-terraform-state-bucket-name
-  APP_ENV: ${{ vars.APP_ENV || 'dev' }}
+  AWS_REGION: us-east-1
+  TF_STATE_BUCKET: edubox-terraform-state-files
 
 jobs:
   # Job 1 - determine environment
@@ -31,7 +30,7 @@ jobs:
           elif [[ "${{ github.ref }}" == "refs/heads/staging" ]]; then
             echo "env=staging" >> $GITHUB_OUTPUT
           else
-            echo "env=dev" >> $GITHUB_OUTPUT
+            echo "env=development" >> $GITHUB_OUTPUT
           fi
 
   # Job 2 - build & test
@@ -40,10 +39,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Fetch this github repository code
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       # Now prepare node environment and install dependencies
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
@@ -59,7 +58,7 @@ jobs:
           tar -czf ../app-dist.tar.gz dist package.json package-lock.json
 
       # Then upload the package to the artifactory
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: app-artifact
           path: app-dist.tar.gz
@@ -84,8 +83,12 @@ jobs:
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v6.3.1
         with:
-          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
 
       # Infra Build - step 3: setup Terraform
       - name: Setup Terraform
