@@ -1,0 +1,99 @@
+---
+- name: Install required OS packages and Node.js
+  ansible.builtin.dnf:
+    name:
+      - nodejs
+      - npm
+      - tar
+    state: present
+  become: true
+
+- name: Create dedicated service user
+  ansible.builtin.user:
+    name: appuser
+    system: true
+    shell: /sbin/nologin
+    home: /opt/enterprise-app
+    create_home: false
+  become: true
+
+- name: Ensure application directories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: appuser
+    group: appuser
+    mode: "0755"
+  loop:
+    - /opt/enterprise-app
+    - /opt/enterprise-app/releases
+  become: true
+
+- name: Copy built application archive
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../app-dist.tar.gz"
+    dest: /tmp/app-dist.tar.gz
+    mode: "0644"
+  become: true
+
+- name: Create release directory
+  ansible.builtin.file:
+    path: "/opt/enterprise-app/releases/{{ release_id }}"
+    state: directory
+    owner: appuser
+    group: appuser
+    mode: "0755"
+  become: true
+
+- name: Unpack application archive into release directory
+  ansible.builtin.unarchive:
+    src: /tmp/app-dist.tar.gz
+    dest: "/opt/enterprise-app/releases/{{ release_id }}"
+    remote_src: true
+    owner: appuser
+    group: appuser
+  become: true
+
+- name: Install production dependencies in release directory
+  ansible.builtin.command:
+    cmd: npm ci --omit=dev
+    chdir: "/opt/enterprise-app/releases/{{ release_id }}"
+  become: true
+  become_user: appuser
+
+- name: Update current symlink
+  ansible.builtin.file:
+    src: "/opt/enterprise-app/releases/{{ release_id }}"
+    dest: /opt/enterprise-app/current
+    state: link
+    force: true
+  become: true
+
+- name: Install systemd service unit
+  ansible.builtin.template:
+    src: enterprise-app.service.j2
+    dest: /etc/systemd/system/enterprise-app.service
+    mode: "0644"
+  become: true
+  notify: Restart enterprise-app
+
+- name: Reload systemd daemon
+  ansible.builtin.systemd:
+    daemon_reload: true
+  become: true
+
+- name: Enable and start enterprise-app service
+  ansible.builtin.systemd:
+    name: enterprise-app
+    enabled: true
+    state: started
+  become: true
+
+- name: Verify local health endpoint
+  ansible.builtin.uri:
+    url: http://127.0.0.1:3000/health
+    status_code: 200
+  register: health_check
+  retries: 5
+  delay: 2
+  until: health_check.status == 200

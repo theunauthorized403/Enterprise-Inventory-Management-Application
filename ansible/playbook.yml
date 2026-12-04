@@ -1,0 +1,8 @@
+---
+- name: Deploy Enterprise TypeScript Application
+  hosts: env_{{ app_env | default('dev') }}
+  gather_facts: true
+  vars:
+    release_id: "{{ lookup('env', 'RELEASE_ID') | default(ansible_date_time.epoch, true) }}"
+  roles:
+    - app_deploy

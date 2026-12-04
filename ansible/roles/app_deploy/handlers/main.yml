@@ -1,0 +1,6 @@
+---
+- name: Restart enterprise-app
+  ansible.builtin.systemd:
+    name: enterprise-app
+    state: restarted
+  become: true
