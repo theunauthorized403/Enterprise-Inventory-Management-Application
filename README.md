@@ -10,6 +10,9 @@ cd enterprise-aws-ts/app
 # Install dependencies
 npm ci
 
+# check ts
+tsc --noEmit
+
 # Compile typescript
 npm run lint && npm run build
 
