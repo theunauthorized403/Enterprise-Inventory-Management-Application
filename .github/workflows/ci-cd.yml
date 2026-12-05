@@ -129,7 +129,7 @@ jobs:
 
         # run this step only for main branch and on push event
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v6
         with:
           name: app-artifact
           path: .
