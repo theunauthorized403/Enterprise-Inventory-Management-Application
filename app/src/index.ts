@@ -343,7 +343,7 @@ app.post("/items", (req: Request, res: Response) => {
 });
 
 app.post("/items/:id/adjust", (req: Request, res: Response) => {
-  const id = Number.parseInt(req.params.id, 10);
+  const id = Number.parseInt(req.params.id[0], 10);
   const delta = Number.parseInt(String(req.body.delta ?? "0"), 10);
   const item = inventory.find((entry) => entry.id === id);
 
