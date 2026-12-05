@@ -1,11 +1,11 @@
 name: CI/CD Pipeline
 
 on:
-  workflow_dispatch: # Allows manual runs only
+  # workflow_dispatch: # Allows manual runs only
   # pull_request:
   #   branches: [main]
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
 
 permissions:
   id-token: write
@@ -39,10 +39,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Fetch this github repository code
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Now prepare node environment and install dependencies
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
@@ -60,7 +60,7 @@ jobs:
           tar -czf ../app-dist.tar.gz dist package.json package-lock.json
 
       # Then upload the package to the artifactory
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: app-artifact
           path: app-dist.tar.gz
@@ -79,7 +79,7 @@ jobs:
     
     steps:
       # Infra Build - step 1: fetch this github repository code
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Infra Build - step 2: configure AWS credentials via OIDC
       - name: Configure AWS credentials via OIDC
@@ -129,7 +129,7 @@ jobs:
 
         # run this step only for main branch and on push event
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: app-artifact
           path: .
