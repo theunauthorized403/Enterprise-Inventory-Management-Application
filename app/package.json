@@ -16,5 +16,20 @@
     "@types/express": "^5.0.0",
     "@types/node": "^22.0.0",
     "typescript": "^5.7.2"
-  }
+  },
+  "description": "enterpriseapp",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theunauthorized403/Enterprise-Inventory-Management-Application.git"
+  },
+  "keywords": [
+    "app"
+  ],
+  "author": "le4kno3",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/theunauthorized403/Enterprise-Inventory-Management-Application/issues"
+  },
+  "homepage": "https://github.com/theunauthorized403/Enterprise-Inventory-Management-Application#readme"
 }
