@@ -81,33 +81,6 @@ jobs:
       # Infra Build - step 1: fetch this github repository code
       - uses: actions/checkout@v6
 
-      - name: Print selected claims only
-        shell: python
-        run: |
-          import base64
-          import json
-          import os
-          import urllib.parse
-          import urllib.request
-
-          # Inspection only: decoding is not signature verification.
-          # AWS STS performs verification when the token is exchanged.
-          
-          # Request => "https://ACTIONS_ID_TOKEN_REQUEST_URL&audience=url(sts.amazonaws.com)"
-          # "ACTIONS_ID_TOKEN_REQUEST_URL" is stored in the environment by GitHub Actions automatically when the job runs
-          url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
-          url += "&audience=" + urllib.parse.quote("sts.amazonaws.com", safe="")
-          request = urllib.request.Request(url, headers={
-              "Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
-          })
-          with urllib.request.urlopen(request, timeout=30) as response:
-              token = json.load(response)["value"]
-          
-          # Response => fetch the payload from the JWT and decode it to JSON
-          payload = token.split(".")[1]
-          claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
-          print(json.dumps({key: claims[key] for key in ("iss", "aud", "sub", "exp")}, indent=2))
-
       # Infra Build - step 2: configure AWS credentials via OIDC
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v6.3.1
