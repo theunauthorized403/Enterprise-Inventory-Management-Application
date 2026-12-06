@@ -36,3 +36,15 @@ jobs:
           payload = token.split(".")[1]
           claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
           print(json.dumps({key: claims[key] for key in ("iss", "aud", "sub", "exp")}, indent=2))
+      
+      # Infra Build - step 2: configure AWS credentials via OIDC
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
+          role-session-name: github-actions-${{ github.run_id }}
+          aws-region: "us-east-1"
+          mask-aws-account-id: true
+
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
