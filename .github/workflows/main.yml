@@ -7,10 +7,6 @@ on:
   push:
     branches: [main]
 
-permissions:
-  id-token: write
-  contents: read
-
 env:
   AWS_REGION: us-east-1
   TF_STATE_BUCKET: edubox-terraform-state-files
@@ -19,6 +15,9 @@ jobs:
   # Job 1 - determine environment
   determine-env:
     runs-on: ubuntu-latest
+    permissions:
+        id-token: write
+        contents: read
     outputs:
       # Declares a job-level output named "target_env", wired to the "env" output of the "set-env" step.
       target_env: ${{ steps.set-env.outputs.env }}
