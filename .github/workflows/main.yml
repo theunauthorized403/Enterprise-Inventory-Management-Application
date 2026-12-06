@@ -11,13 +11,14 @@ env:
   AWS_REGION: us-east-1
   TF_STATE_BUCKET: edubox-terraform-state-files
 
+permissions:
+    id-token: write
+    contents: read
+
 jobs:
   # Job 1 - determine environment
   determine-env:
     runs-on: ubuntu-latest
-    permissions:
-        id-token: write
-        contents: read
     outputs:
       # Declares a job-level output named "target_env", wired to the "env" output of the "set-env" step.
       target_env: ${{ steps.set-env.outputs.env }}
@@ -73,6 +74,8 @@ jobs:
     runs-on: ubuntu-latest
     # specify the environment for this job - this will be used for environment specific values, protection rules and secrets
     # fetch environment from the output of the determine-env job
+    permissions:
+        id-token: write
     environment:
       name: ${{ needs.determine-env.outputs.target_env }}
     
