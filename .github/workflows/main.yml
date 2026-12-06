@@ -74,8 +74,6 @@ jobs:
     runs-on: ubuntu-latest
     # specify the environment for this job - this will be used for environment specific values, protection rules and secrets
     # fetch environment from the output of the determine-env job
-    permissions:
-        id-token: write
     environment:
       name: ${{ needs.determine-env.outputs.target_env }}
     
@@ -89,7 +87,7 @@ jobs:
         with:
           role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
           role-session-name: github-actions-${{ github.run_id }}
-          aws-region: ${{ env.AWS_REGION }}
+          aws-region: "us-east-1"
         #   mask-aws-account-id: true
 
       - name: Verify AWS Identity
