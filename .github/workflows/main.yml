@@ -91,7 +91,7 @@ jobs:
           mask-aws-account-id: true
 
       - name: Verify AWS Identity
-        run: aws sts get-caller-identity
+        run: aws sts get-caller-identity | Out-Null
 
       # Infra Build - step 3: setup Terraform
       - name: Setup Terraform
