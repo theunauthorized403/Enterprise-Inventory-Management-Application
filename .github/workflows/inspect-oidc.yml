@@ -1,7 +1,8 @@
 name: Inspect OIDC identity
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
 
 jobs:
   inspect:
