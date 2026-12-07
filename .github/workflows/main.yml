@@ -93,7 +93,7 @@ jobs:
       - name: Verify AWS Identity
         run: aws sts get-caller-identity | Out-Null
 
-      # Infra Build - step 3: setup Terraform
+      # Infra Build - install terraform in the runner
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
