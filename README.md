@@ -25,7 +25,7 @@ curl -s http://127.0.0.1:3000/api/v1/items
 ```
 
 ## Run the application in AWS Cloud
-### One-time initial setup
+### 1. One-time initial setup
 1. Create an S3 bucket for Terraform state (with versioning, encryption, and public access block enabled) and update `TF_STATE_BUCKET` in `.github/workflows/ci-cd.yml`.
     - [Permissions Required Details](Permissions.md)
 2. Configure an AWS IAM OIDC identity provider for GitHub Actions and an IAM role with permissions to manage your Terraform resources and SSM sessions on the target EC2 instance (`Role: app`, `Environment: <APP_ENV>`).
@@ -34,6 +34,8 @@ curl -s http://127.0.0.1:3000/api/v1/items
     - Set the repository or environment variable `AWS_OIDC_ROLE_ARN` to your IAM role ARN.
     - Ensure the GitHub environment matching `APP_ENV` (default `dev` in `.github/workflows/ci-cd.yml`) exists.
     - [Github Variables Screenshot](files/github-variables.png)
+
+### 2. 
 
 ### Use Github Actions pipeline to deploy code in future
 ```bash

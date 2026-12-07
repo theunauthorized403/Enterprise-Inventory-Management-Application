@@ -17,66 +17,68 @@
 ## Below is the json IAM policy permissions
 ```json
 {
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "TerraformStateS3",
-      "Effect": "Allow",
-      "Action": [
-        "s3:GetObject",
-        "s3:PutObject",
-        "s3:DeleteObject",
-        "s3:ListBucket"
-      ],
-      "Resource": [
-        "arn:aws:s3:::edubox-terraform-state-files",
-        "arn:aws:s3:::edubox-terraform-state-files/*"
-      ]
-    },
-    {
-      "Sid": "TerraformEc2VpcAlb",
-      "Effect": "Allow",
-      "Action": [
-        "ec2:*",
-        "elasticloadbalancing:*"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "TerraformIamForEc2Ssm",
-      "Effect": "Allow",
-      "Action": [
-        "iam:CreateRole",
-        "iam:DeleteRole",
-        "iam:GetRole",
-        "iam:AttachRolePolicy",
-        "iam:DetachRolePolicy",
-        "iam:CreateInstanceProfile",
-        "iam:DeleteInstanceProfile",
-        "iam:GetInstanceProfile",
-        "iam:AddRoleToInstanceProfile",
-        "iam:RemoveRoleFromInstanceProfile",
-        "iam:ListInstanceProfilesForRole",
-        "iam:ListAttachedRolePolicies",
-        "iam:ListRolePolicies",
-        "iam:PassRole"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "AnsibleSsmSessionAccess",
-      "Effect": "Allow",
-      "Action": [
-        "ssm:StartSession",
-        "ssm:TerminateSession",
-        "ssm:DescribeSessions",
-        "ssm:GetConnectionStatus"
-      ],
-      "Resource": [
-        "arn:aws:ec2:us-east-1:778312248868:instance/*",
-        "arn:aws:ssm:us-east-1:778312248868:document/SSM-SessionManagerRunShell"
-      ]
-    }
-  ]
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "TerraformStateS3",
+			"Effect": "Allow",
+			"Action": [
+				"s3:GetObject",
+				"s3:PutObject",
+				"s3:DeleteObject",
+				"s3:ListBucket"
+			],
+			"Resource": [
+				"arn:aws:s3:::edubox-terraform-state-files",
+				"arn:aws:s3:::edubox-terraform-state-files/*"
+			]
+		},
+		{
+			"Sid": "TerraformEc2VpcAlb",
+			"Effect": "Allow",
+			"Action": [
+				"ec2:*",
+				"elasticloadbalancing:*"
+			],
+			"Resource": "*"
+		},
+		{
+			"Sid": "TerraformIamForEc2Ssm",
+			"Effect": "Allow",
+			"Action": [
+				"iam:CreateRole",
+				"iam:DeleteRole",
+				"iam:GetRole",
+				"iam:AttachRolePolicy",
+				"iam:DetachRolePolicy",
+				"iam:CreateInstanceProfile",
+				"iam:DeleteInstanceProfile",
+				"iam:GetInstanceProfile",
+				"iam:AddRoleToInstanceProfile",
+				"iam:RemoveRoleFromInstanceProfile",
+				"iam:ListInstanceProfilesForRole",
+				"iam:ListAttachedRolePolicies",
+				"iam:ListRolePolicies",
+				"iam:TagRole",
+				"iam:TagInstanceProfile",
+				"iam:PassRole"
+			],
+			"Resource": "*"
+		},
+		{
+			"Sid": "AnsibleSsmSessionAccess",
+			"Effect": "Allow",
+			"Action": [
+				"ssm:StartSession",
+				"ssm:TerminateSession",
+				"ssm:DescribeSessions",
+				"ssm:GetConnectionStatus"
+			],
+			"Resource": [
+				"arn:aws:ec2:us-east-1:778312248868:instance/*",
+				"arn:aws:ssm:us-east-1:778312248868:document/SSM-SessionManagerRunShell"
+			]
+		}
+	]
 }
 ```
